@@ -18,7 +18,7 @@ import jakarta.validation.Valid;
 @RequestMapping("/employees")
 public class EmployeeApi {
 	
-	
+	Logger log=LoggerFactory.getLogger(EmployeeApi.class);
 	private EmployeeService employeeService;
 	
 	
@@ -34,6 +34,8 @@ public class EmployeeApi {
 	
 	@GetMapping(produces= {"application/xml", "application/json"})
 	public List<Employee> getEmployees() {
+		//logs used to maintain history with timestamp think of them logs in DB which saves the Data
+		log.info("get all emp");
 		System.out.println("before calling");
 		return employeeService.getAllEmployees();
 		
